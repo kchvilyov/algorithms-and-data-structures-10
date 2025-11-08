@@ -1,17 +1,41 @@
 package ru.t1.education;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import javax.swing.*;
+import java.awt.*;
+
+// Пример приложения: два поля синхронизированы через одну модель
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        SwingUtilities.invokeLater(() -> {
+            // Создаём модель
+            Model model = new Model();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+            // Создаём ViewModel
+            ViewModel viewModel = new ViewModel(model);
+
+            // Окно
+            JFrame frame = new JFrame("MVVM Demo");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setLayout(new GridLayout(3, 1, 10, 10));
+            frame.setSize(400, 200);
+            frame.setLocationRelativeTo(null);
+
+            // Два синхронизированных поля
+            TextFieldBinding field1 = new TextFieldBinding(viewModel);
+            TextFieldBinding field2 = new TextFieldBinding(viewModel);
+
+            // Кнопка сброса
+            JButton resetButton = new JButton("Reset");
+            resetButton.addActionListener(e -> viewModel.setText(""));
+
+            frame.add(new JLabel("Field 1:", SwingConstants.CENTER));
+            frame.add(field1);
+            frame.add(new JLabel("Field 2:", SwingConstants.CENTER));
+            frame.add(field2);
+            frame.add(new JLabel("Action:", SwingConstants.CENTER));
+            frame.add(resetButton);
+
+            frame.setVisible(true);
+        });
     }
 }
